@@ -1,0 +1,80 @@
+:root {
+  --tripnest-white: #ffffff;
+  --tripnest-lilac: #f5f0ff;
+  --tripnest-sea: #17647b;
+  --tripnest-sea-hover: #114e60;
+  --tripnest-pink: #fbe8ef;
+  --tripnest-sage: #e1ede4;
+  --tripnest-ink: #263344;
+  --tripnest-border: #c9bfd8;
+}
+
+body {
+  margin: 0;
+  background: var(--tripnest-lilac);
+  color: var(--tripnest-ink);
+  font-family: system-ui, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.65rem;
+  background: var(--tripnest-sea);
+  color: var(--tripnest-white);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--tripnest-sea-hover);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+input,
+select,
+textarea {
+  box-sizing: border-box;
+  width: min(100%, 24rem);
+  min-height: 2.75rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--tripnest-border);
+  border-radius: 0.55rem;
+  background: var(--tripnest-white);
+  color: var(--tripnest-ink);
+}
+
+textarea {
+  min-height: 5rem;
+  resize: vertical;
+}
+
+label {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 2px solid var(--tripnest-sea);
+  outline-offset: 3px;
+}
+
+[role="alert"] {
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.55rem;
+  background: var(--tripnest-pink);
+  color: #752749;
+}/* You can add global styles to this file, and also import other style files */

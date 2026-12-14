@@ -1,0 +1,65 @@
+name: TripNest CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend tests
+    runs-on: ubuntu-latest
+
+    env:
+      DB_USERNAME: tripnest
+      DB_PASSWORD: tripnest-ci-password
+      DB_ROOT_PASSWORD: tripnest-ci-root-password
+      SPRING_DATASOURCE_URL: jdbc:mysql://127.0.0.1:3306/tripnest_db
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+
+      - name: Generate a signing key for this test run
+        run: echo "JWT_SECRET=$(openssl rand -base64 32)" >> "$GITHUB_ENV"
+
+      - name: Start MySQL for the tests
+        run: |
+          cat > "$RUNNER_TEMP/tripnest-ci.compose.yaml" <<'EOF'
+          services:
+            db:
+              ports:
+                - "127.0.0.1:3306:3306"
+          EOF
+          docker compose -f compose.yaml -f "$RUNNER_TEMP/tripnest-ci.compose.yaml" up -d --wait db
+
+      - name: Run the full Maven test suite
+        working-directory: backend
+        run: |
+          sed -i 's/\r$//' mvnw
+          bash ./mvnw -B test
+
+  frontend:
+    name: Angular build
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '26'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies and build
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
